@@ -1,16 +1,70 @@
-# React + Vite
+# TIDY
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Your space. Your style.**
 
-Currently, two official plugins are available:
+TIDY is a customizable personal dashboard built with React and CSS. It gives users a simple space to organize information through flexible cards, custom labels, and personalized appearance settings.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Custom Cards:** Create, edit, and delete information cards.
+- **Custom Labels:** Create colored labels to organize cards.
+- **Four Themes:** Choose Sunset, Aurora, Mint, or Midnight.
+- **Light and Dark Modes:** Adjust the dashboard's appearance.
+- **Responsive Design:** Works across desktop, tablet, and mobile.
+- **Settings Panel:** Manage labels and appearance preferences.
+- **Form Validation:** Validate card entries and prevent duplicate labels.
+- **Smooth Interactions:** Transitions, hover effects, and accessible controls.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React
+- JavaScript
+- CSS3
+- Vite
+- Lucide React
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Enter the project directory:
+
+```bash
+cd tidy-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Project Goals
+
+- Build an intuitive personal workspace.
+- Practice reusable React components.
+- Develop responsive interfaces with CSS.
+- Implement theme and appearance customization.
+- Improve accessibility and user experience.
+
+## Planned Features
+
+- Persistent dashboard data using localStorage.
+- Multiple card appearance styles.
+- Individual card customization.
+- Font customization.
+- Improved theme previews.
+
+## License
+
+MIT
