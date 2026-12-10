@@ -1,0 +1,187 @@
+
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  animation: cardAppear 0.25s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 105px;
+}
+
+.dashboard-card h2 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.card-value {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-button {
+  color: var(--text);
+  border-color: var(--border) !important;
+}
+
+.edit-button:hover {
+  background: var(--surface-soft);
+}
+
+.delete-button {
+  color: var(--danger);
+  border-color: var(--border) !important;
+}
+
+.delete-button:hover {
+  background: var(--accent-soft);
+}
+
+.card-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-edit-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-edit-form .form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.card-edit-form .form-group input,
+.card-edit-form .form-group select {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.card-edit-form .form-group input:focus,
+.card-edit-form .form-group select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.card-error {
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.save-button {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.save-button:hover {
+  background: var(--accent-hover) !important;
+}
+
+.cancel-button {
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+
+.cancel-button:hover {
+  background: var(--surface-soft) !important;
+}
+
+.card-label-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 17px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+}
+
+.dashboard-card button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-card {
+    animation: none;
+    transition: none;
+  }
+
+  .dashboard-card:hover {
+    transform: none;
+  }
+}

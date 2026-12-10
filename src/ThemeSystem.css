@@ -1,0 +1,597 @@
+
+/* Global theme variables */
+
+.app-shell {
+  --page-bg: #F7F3EF;
+  --surface: #FFFFFF;
+  --surface-soft: #F2ECE6;
+  --field-bg: #FCFAF8;
+
+  --text: #29231F;
+  --muted: #877A70;
+  --border: #E9DED5;
+
+  --accent: #E58B50;
+  --accent-hover: #CC713E;
+  --accent-soft: rgba(229, 139, 80, 0.13);
+
+  --danger: #C04C45;
+  --shadow: 0 6px 22px rgba(45, 34, 25, 0.05);
+
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Sunset Pop is the default theme */
+
+.app-shell[data-theme="sunset"] {
+  --accent: #E58B50;
+  --accent-hover: #CC713E;
+  --accent-soft: rgba(229, 139, 80, 0.13);
+}
+
+/* Aurora theme */
+
+.app-shell[data-theme="aurora"] {
+  --page-bg: #F4F1FC;
+  --surface: #FFFFFF;
+  --surface-soft: #ECE8F8;
+  --field-bg: #FAF9FE;
+
+  --text: #29243B;
+  --muted: #817993;
+  --border: #E4DFF0;
+
+  --accent: #8873DE;
+  --accent-hover: #7159CE;
+  --accent-soft: rgba(136, 115, 222, 0.14);
+}
+
+/* Mint theme */
+
+.app-shell[data-theme="mint"] {
+  --page-bg: #F0F5F0;
+  --surface: #FFFFFF;
+  --surface-soft: #E7F0E8;
+  --field-bg: #F9FCF9;
+
+  --text: #25352D;
+  --muted: #77897C;
+  --border: #DEE9DF;
+
+  --accent: #579B83;
+  --accent-hover: #3F8069;
+  --accent-soft: rgba(87, 155, 131, 0.14);
+}
+
+/* Midnight theme */
+
+.app-shell[data-theme="midnight"] {
+  --page-bg: #F0F1F7;
+  --surface: #FFFFFF;
+  --surface-soft: #E7E9F2;
+  --field-bg: #F9FAFD;
+
+  --text: #252B3D;
+  --muted: #788098;
+  --border: #DFE3EF;
+
+  --accent: #647DDA;
+  --accent-hover: #4C65C2;
+  --accent-soft: rgba(100, 125, 218, 0.14);
+}
+
+/* Dark mode works with every theme */
+
+.app-shell[data-mode="dark"] {
+  --page-bg: #191A21;
+  --surface: #24252E;
+  --surface-soft: #2D2E38;
+  --field-bg: #2A2B35;
+
+  --text: #F3F0EC;
+  --muted: #A7A3AE;
+  --border: #3C3D47;
+
+  --accent-soft: color-mix(in srgb, var(--accent) 20%, transparent);
+
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Main layout */
+
+.app-shell .app {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 64px 40px 80px;
+}
+
+/* Header */
+
+.app-shell .dashboard-header {
+  border-bottom-color: var(--border);
+}
+
+.app-shell .dashboard-header h1 {
+  color: var(--text);
+}
+
+.app-shell .settings-button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+
+.app-shell .settings-button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Form and cards */
+
+.app-shell .dashboard-form,
+.app-shell .dashboard-card,
+.app-shell .label-item {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.app-shell .form-group label,
+.app-shell .card-edit-form .form-group label {
+  color: var(--muted);
+}
+
+.app-shell .form-group input,
+.app-shell .form-group select,
+.app-shell .card-edit-form .form-group input,
+.app-shell .card-edit-form .form-group select,
+.app-shell .label-creation .form-group input {
+  background: var(--field-bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app-shell input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.app-shell .dashboard-form input:focus,
+.app-shell .dashboard-form select:focus,
+.app-shell .card-edit-form input:focus,
+.app-shell .card-edit-form select:focus,
+.app-shell .label-creation .form-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Buttons */
+
+.app-shell .add-card-button,
+.app-shell .create-label-button {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.app-shell .add-card-button:hover,
+.app-shell .create-label-button:hover {
+  background: var(--accent-hover);
+}
+
+.app-shell .card-actions .save-button {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+.app-shell .card-actions .save-button:hover {
+  background: var(--accent-hover) !important;
+}
+
+/* Card content */
+
+.app-shell .dashboard-card h2,
+.app-shell .card-edit-form .form-group label {
+  color: var(--muted);
+}
+
+.app-shell .card-value {
+  color: var(--text);
+}
+
+.app-shell .card-actions {
+  border-top-color: var(--border);
+}
+
+.app-shell .edit-button,
+.app-shell .cancel-button {
+  color: var(--text);
+  border-color: var(--border) !important;
+}
+
+.app-shell .edit-button:hover,
+.app-shell .cancel-button:hover {
+  background: var(--surface-soft) !important;
+}
+
+.app-shell .delete-button {
+  color: var(--danger);
+}
+
+/* Empty state */
+
+.app-shell .empty-state {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+.app-shell .empty-state-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app-shell .empty-state h2 {
+  color: var(--text);
+}
+
+.app-shell .empty-state p {
+  color: var(--muted);
+}
+
+/* Settings drawer */
+
+.app-shell .settings-panel {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.app-shell .settings-header,
+.app-shell .settings-accordion,
+.app-shell .existing-labels {
+  border-color: var(--border);
+}
+
+.app-shell .settings-header h2,
+.app-shell .settings-accordion-trigger,
+.app-shell .accordion-title,
+.app-shell .label-creation h3,
+.app-shell .existing-labels h3 {
+  color: var(--text);
+}
+
+.app-shell .settings-header p,
+.app-shell .settings-description,
+.app-shell .preset-title {
+  color: var(--muted);
+}
+
+.app-shell .settings-close-button {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app-shell .settings-close-button:hover {
+  background: var(--accent-soft);
+}
+
+.app-shell .accordion-count {
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.app-shell .label-item-name {
+  color: var(--text);
+}
+
+.app-shell .no-labels {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.app-shell .delete-label-button {
+  color: var(--muted);
+}
+
+.app-shell .settings-close-button:focus-visible,
+.app-shell .settings-panel button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Accordion and color settings */
+
+.app-shell .color-picker-row {
+  color: var(--text);
+}
+
+.app-shell .color-picker-row input {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.app-shell .color-swatch.selected {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+/* Theme selector */
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.theme-option {
+  padding: 9px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-option:hover {
+  transform: translateY(-2px);
+}
+
+.theme-option.active {
+  border: 2px solid var(--accent);
+  padding: 8px;
+  background: var(--accent-soft);
+}
+
+.theme-preview {
+  display: flex;
+  align-items: flex-end;
+  height: 55px;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 7px;
+  background: var(--preview-bg);
+  margin-bottom: 8px;
+}
+
+.theme-preview span {
+  display: block;
+  height: 20px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--preview-accent);
+}
+
+.theme-preview span:last-child {
+  height: 30px;
+  background: var(--preview-secondary);
+}
+
+.theme-option-name {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.appearance-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.appearance-mode > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mode-options {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+}
+
+.mode-options button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mode-options button.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.07);
+}
+
+@media (max-width: 600px) {
+  .app-shell .app {
+    padding: 32px 18px 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell,
+  .theme-option {
+    transition: none;
+  }
+}
+
+.theme-section-title {
+  margin-bottom: 11px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.theme-option:focus-visible,
+.mode-options button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .theme-options {
+    grid-template-columns: 1fr;
+  }
+
+  .appearance-mode {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Ambient theme backgrounds */
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  --ambient-primary: rgba(229, 139, 80, 0.20);
+  --ambient-secondary: rgba(217, 120, 112, 0.15);
+}
+
+/* Sunset */
+
+.app-shell[data-theme="sunset"] {
+  --ambient-primary: rgba(229, 139, 80, 0.23);
+  --ambient-secondary: rgba(217, 120, 112, 0.19);
+}
+
+/* Aurora */
+
+.app-shell[data-theme="aurora"] {
+  --ambient-primary: rgba(136, 115, 222, 0.23);
+  --ambient-secondary: rgba(86, 137, 199, 0.18);
+}
+
+/* Mint */
+
+.app-shell[data-theme="mint"] {
+  --ambient-primary: rgba(87, 155, 131, 0.22);
+  --ambient-secondary: rgba(163, 201, 158, 0.19);
+}
+
+/* Midnight */
+
+.app-shell[data-theme="midnight"] {
+  --ambient-primary: rgba(100, 125, 218, 0.24);
+  --ambient-secondary: rgba(136, 115, 222, 0.19);
+}
+
+/* Decorative background shapes */
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.app-shell::before {
+  top: -240px;
+  right: -150px;
+  background: radial-gradient(
+    circle,
+    var(--ambient-primary),
+    transparent 70%
+  );
+  animation: ambientFloat 12s ease-in-out infinite alternate;
+}
+
+.app-shell::after {
+  bottom: -280px;
+  left: -180px;
+  background: radial-gradient(
+    circle,
+    var(--ambient-secondary),
+    transparent 70%
+  );
+  animation: ambientFloat 15s ease-in-out infinite alternate-reverse;
+}
+
+/* Keep dashboard content above the background graphics */
+
+.app-shell > .app {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gentle motion */
+
+@keyframes ambientFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(25px, 18px, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before,
+  .app-shell::after {
+    animation: none;
+  }
+}
+
+/* Theme-specific surfaces */
+
+.app-shell[data-theme="sunset"][data-mode="light"] {
+  --surface: #fffaf5;
+  --surface-soft: #f8eee5;
+  --field-bg: #fffdfb;
+  --border: #ead9ca;
+  --shadow: 0 8px 26px rgba(105, 67, 39, 0.07);
+}
+
+.app-shell[data-theme="aurora"][data-mode="light"] {
+  --surface: #fbf9ff;
+  --surface-soft: #f0ebfa;
+  --field-bg: #fdfcff;
+  --border: #e2d9f1;
+  --shadow: 0 8px 26px rgba(76, 57, 120, 0.07);
+}
+
+.app-shell[data-theme="mint"][data-mode="light"] {
+  --surface: #f8fcf8;
+  --surface-soft: #eaf3eb;
+  --field-bg: #fcfefc;
+  --border: #d8e7da;
+  --shadow: 0 8px 26px rgba(47, 91, 63, 0.07);
+}
+
+.app-shell[data-theme="midnight"][data-mode="light"] {
+  --surface: #f8f9ff;
+  --surface-soft: #e9edf8;
+  --field-bg: #fcfcff;
+  --border: #dce2f0;
+  --shadow: 0 8px 26px rgba(47, 62, 105, 0.08);
+}
