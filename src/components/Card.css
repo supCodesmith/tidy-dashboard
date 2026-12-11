@@ -185,3 +185,86 @@
     transform: none;
   }
 }
+
+/* Global card style customization */
+
+/* Classic */
+.dashboard-card.card-style-classic {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Gradient */
+.dashboard-card.card-style-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent), #8b78d1 45%)
+  );
+  border: 1px solid transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent), transparent 75%);
+}
+
+.dashboard-card.card-style-gradient h2,
+.dashboard-card.card-style-gradient .card-value {
+  color: #ffffff;
+}
+
+.dashboard-card.card-style-gradient .card-actions {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-card.card-style-gradient .card-actions button {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.dashboard-card.card-style-gradient .card-actions button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Glass */
+.dashboard-card.card-style-glass {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 35px rgba(40, 35, 55, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Glass in dark mode */
+.app-shell[data-mode="dark"] .dashboard-card.card-style-glass {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Accent Border */
+.dashboard-card.card-style-border {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 5px 18px var(--accent-soft);
+}
+
+/* Keep gradient card editing controls readable */
+.dashboard-card.card-style-gradient .card-edit-form label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dashboard-card.card-style-gradient .card-edit-form input,
+.dashboard-card.card-style-gradient .card-edit-form select {
+  background: rgba(255, 255, 255, 0.95);
+  color: #29231f;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.dashboard-card.card-style-gradient .card-error {
+  color: #ffffff;
+}
+
+/* Preserve gradient border on hover */
+.dashboard-card.card-style-gradient:hover {
+  border-color: transparent;
+}

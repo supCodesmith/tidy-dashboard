@@ -3,7 +3,13 @@ import Card from './Card'
 import EmptyState from './EmptyState'
 import './CardGrid.css'
 
-function CardGrid({ cards, labels, onUpdateCard, onDeleteCard }) {
+function CardGrid({
+  cards,
+  labels,
+  onUpdateCard,
+  onDeleteCard,
+  cardStyle,
+}) {
   if (cards.length === 0) {
     return <EmptyState />
   }
@@ -17,6 +23,7 @@ function CardGrid({ cards, labels, onUpdateCard, onDeleteCard }) {
           labels={labels}
           onUpdateCard={onUpdateCard}
           onDeleteCard={onDeleteCard}
+          cardStyle={cardStyle}
         />
       ))}
     </section>
