@@ -1,5 +1,13 @@
+
 import { useEffect, useState } from "react";
-import { X, Trash2, Plus, ChevronDown, Sun, Moon } from "lucide-react";
+import {
+  X,
+  Trash2,
+  Plus,
+  ChevronDown,
+  UploadCloud,
+} from "lucide-react";
+
 import "./SettingsPanel.css";
 
 const presetColors = [
@@ -44,6 +52,43 @@ const themeOptions = [
   },
 ];
 
+const fontOptions = [
+  { id: "inter", name: "Inter" },
+  { id: "poppins", name: "Poppins" },
+  { id: "nunito", name: "Nunito" },
+  { id: "roboto", name: "Roboto" },
+  { id: "system", name: "System Default" },
+];
+
+const fontSizeOptions = [
+  { id: "small", name: "Small" },
+  { id: "medium", name: "Medium" },
+  { id: "large", name: "Large" },
+];
+
+const cardStyleOptions = [
+  {
+    id: "classic",
+    name: "Classic",
+    description: "Clean and minimal",
+  },
+  {
+    id: "gradient",
+    name: "Gradient",
+    description: "Colorful and bold",
+  },
+  {
+    id: "glass",
+    name: "Glass",
+    description: "Soft and translucent",
+  },
+  {
+    id: "border",
+    name: "Accent Border",
+    description: "Defined and colorful",
+  },
+];
+
 function SettingsPanel({
   labels,
   onAddLabel,
@@ -53,10 +98,20 @@ function SettingsPanel({
   onThemeChange,
   mode,
   onModeChange,
+  fontFamily,
+  onFontFamilyChange,
+  fontSize,
+  onFontSizeChange,
+  cardStyle,
+  onCardStyleChange,
+  cards,
+  onImportData,
 }) {
   const [name, setName] = useState("");
   const [color, setColor] = useState("#E58B50");
   const [error, setError] = useState("");
+  const [backupMessage, setBackupMessage] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     function handleKeyDown(event) {
@@ -83,7 +138,8 @@ function SettingsPanel({
     }
 
     const duplicateLabel = labels.some(
-      (label) => label.name.toLowerCase() === trimmedName.toLowerCase(),
+      (label) =>
+        label.name.toLowerCase() === trimmedName.toLowerCase()
     );
 
     if (duplicateLabel) {
@@ -101,6 +157,114 @@ function SettingsPanel({
     setError("");
   }
 
+  function handleExport() {
+    const backupData = {
+      cards,
+      labels,
+      theme,
+      mode,
+      fontFamily,
+      fontSize,
+      cardStyle,
+    };
+
+    const file = new Blob(
+      [JSON.stringify(backupData, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `tidy-backup-${new Date()
+      .toISOString()
+      .slice(0, 10)}.json`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    setBackupMessage("Backup downloaded successfully.");
+  }
+
+  async function handleImportFile(file) {
+    if (!file) return;
+
+    const isJsonFile =
+      file.type === "application/json" ||
+      file.name.toLowerCase().endsWith(".json");
+
+    if (!isJsonFile) {
+      setBackupMessage("Please select a JSON backup file.");
+      return;
+    }
+
+    try {
+      const fileContent = await file.text();
+      const importedData = JSON.parse(fileContent);
+
+      if (
+        !importedData ||
+        !Array.isArray(importedData.cards) ||
+        !Array.isArray(importedData.labels)
+      ) {
+        throw new Error("Invalid backup file.");
+      }
+
+      const shouldImport = window.confirm(
+        "Restoring a backup will replace your current cards, labels and settings. Continue?"
+      );
+
+      if (!shouldImport) {
+        setBackupMessage("Import cancelled.");
+        return;
+      }
+
+      onImportData(importedData);
+      setBackupMessage("Backup restored successfully.");
+    } catch (error) {
+      setBackupMessage(
+        "Invalid backup file. Please select a valid TIDY backup."
+      );
+    }
+  }
+
+  function handleFileInput(event) {
+    const file = event.target.files?.[0];
+
+    handleImportFile(file);
+
+    event.target.value = "";
+  }
+
+  function handleDragOver(event) {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    setIsDragging(true);
+  }
+
+  function handleDragLeave(event) {
+    event.preventDefault();
+
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsDragging(false);
+    }
+  }
+
+  function handleDrop(event) {
+    event.preventDefault();
+    setIsDragging(false);
+
+    const file = event.dataTransfer.files?.[0];
+
+    if (file) {
+      handleImportFile(file);
+    }
+  }
+
   return (
     <div className="settings-backdrop" onClick={onClose}>
       <aside
@@ -110,10 +274,11 @@ function SettingsPanel({
         aria-labelledby="settings-title"
         onClick={(event) => event.stopPropagation()}
       >
+        {/* Header */}
         <div className="settings-header">
           <div>
             <h2 id="settings-title">Settings</h2>
-            <p>Manage your dashboard labels.</p>
+            <p>Personalize your workspace.</p>
           </div>
 
           <button
@@ -127,9 +292,8 @@ function SettingsPanel({
         </div>
 
         <div className="settings-content">
-          {/* Appearance settings */}
-
-          <details className="settings-accordion" open>
+          {/* Appearance */}
+          <details className="settings-accordion">
             <summary className="settings-accordion-trigger">
               <span className="accordion-title">Appearance</span>
               <ChevronDown className="accordion-chevron" size={18} />
@@ -137,44 +301,49 @@ function SettingsPanel({
 
             <div className="settings-accordion-content">
               <p className="settings-description">
-                Choose the colors and appearance of your workspace.
+                Personalize the colors and appearance of your workspace.
               </p>
 
-              <p className="theme-section-title">Color themes</p>
+              <div className="appearance-control">
+                <label>Theme</label>
 
-              <div className="theme-options">
-                {themeOptions.map((themeOption) => (
-                  <button
-                    key={themeOption.id}
-                    type="button"
-                    className={`theme-option ${
-                      theme === themeOption.id ? "active" : ""
-                    }`}
-                    onClick={() => onThemeChange(themeOption.id)}
-                    aria-pressed={theme === themeOption.id}
-                  >
-                    <div
-                      className="theme-preview"
-                      style={{
-                        "--preview-bg": themeOption.background,
-                        "--preview-accent": themeOption.accent,
-                        "--preview-secondary": themeOption.secondary,
-                      }}
+                <div className="theme-options">
+                  {themeOptions.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      className={`theme-option ${
+                        theme === option.id ? "active" : ""
+                      }`}
+                      onClick={() => onThemeChange(option.id)}
+                      aria-pressed={theme === option.id}
                     >
-                      <span />
-                      <span />
-                      <span />
-                    </div>
+                      <span
+                        className="theme-preview"
+                        style={{
+                          backgroundColor: option.background,
+                        }}
+                      >
+                        <span
+                          style={{
+                            backgroundColor: option.accent,
+                          }}
+                        />
+                        <span
+                          style={{
+                            backgroundColor: option.secondary,
+                          }}
+                        />
+                      </span>
 
-                    <span className="theme-option-name">
-                      {themeOption.name}
-                    </span>
-                  </button>
-                ))}
+                      <span>{option.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="appearance-mode">
-                <span>Display mode</span>
+              <div className="appearance-control">
+                <label>Color mode</label>
 
                 <div className="mode-options">
                   <button
@@ -183,7 +352,6 @@ function SettingsPanel({
                     onClick={() => onModeChange("light")}
                     aria-pressed={mode === "light"}
                   >
-                    <Sun size={15} />
                     Light
                   </button>
 
@@ -193,7 +361,6 @@ function SettingsPanel({
                     onClick={() => onModeChange("dark")}
                     aria-pressed={mode === "dark"}
                   >
-                    <Moon size={15} />
                     Dark
                   </button>
                 </div>
@@ -201,7 +368,229 @@ function SettingsPanel({
             </div>
           </details>
 
-          {/* Create label accordion */}
+          {/* Backup and Restore */}
+          <details className="settings-accordion backup-section">
+            <summary className="settings-accordion-trigger">
+              <span className="accordion-title">
+                Backup & Restore
+              </span>
+              <ChevronDown className="accordion-chevron" size={18} />
+            </summary>
+
+            <div className="settings-accordion-content backup-content">
+              <p className="settings-description">
+                Keep a copy of your workspace or restore your saved data.
+              </p>
+
+              {/* Export */}
+              <div className="backup-option">
+                <div className="backup-option-info">
+                  <strong>Export your workspace</strong>
+                  <span>
+                    Download cards, labels and preferences.
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className="backup-button"
+                  onClick={handleExport}
+                >
+                  Export backup
+                </button>
+              </div>
+
+              {/* Drag and drop import */}
+              <div className="backup-option">
+                <div className="backup-option-info">
+                  <strong>Restore your workspace</strong>
+                  <span>
+                    Drop your TIDY backup file below or browse your files.
+                  </span>
+                </div>
+
+                <label
+                  className={`backup-dropzone ${
+                    isDragging ? "dragging" : ""
+                  }`}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                >
+                  <UploadCloud size={28} />
+
+                  <strong>
+                    {isDragging
+                      ? "Drop your file here"
+                      : "Drag and drop your backup"}
+                  </strong>
+
+                  <span>or click to browse files</span>
+
+                  <small>JSON files only</small>
+
+                  <input
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleFileInput}
+                    hidden
+                  />
+                </label>
+              </div>
+
+              {backupMessage && (
+                <p className="backup-message" role="status">
+                  {backupMessage}
+                </p>
+              )}
+            </div>
+          </details>
+
+          {/* Typography */}
+          <details className="settings-accordion">
+            <summary className="settings-accordion-trigger">
+              <span className="accordion-title">Typography</span>
+              <ChevronDown className="accordion-chevron" size={18} />
+            </summary>
+
+            <div className="settings-accordion-content typography-content">
+              <p className="settings-description">
+                Personalize how text appears across your workspace.
+              </p>
+
+              <div className="typography-control">
+                <label>Font family</label>
+
+                <div className="font-family-options">
+                  {fontOptions.map((font) => (
+                    <button
+                      key={font.id}
+                      type="button"
+                      className={`font-family-option ${
+                        fontFamily === font.id ? "active" : ""
+                      }`}
+                      onClick={() => onFontFamilyChange(font.id)}
+                      aria-pressed={fontFamily === font.id}
+                    >
+                      <span
+                        className="font-option-sample"
+                        style={{
+                          fontFamily:
+                            font.id === "system"
+                              ? "system-ui"
+                              : font.name,
+                        }}
+                      >
+                        Aa
+                      </span>
+
+                      <span className="font-option-name">
+                        {font.name}
+                      </span>
+
+                      {fontFamily === font.id && (
+                        <span className="font-option-check">✓</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="typography-control">
+                <label>Text size</label>
+
+                <div className="font-size-options">
+                  {fontSizeOptions.map((size) => (
+                    <button
+                      key={size.id}
+                      type="button"
+                      className={fontSize === size.id ? "active" : ""}
+                      onClick={() => onFontSizeChange(size.id)}
+                      aria-pressed={fontSize === size.id}
+                    >
+                      <span className={`size-sample size-${size.id}`}>
+                        Aa
+                      </span>
+
+                      <span>{size.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="typography-preview">
+                <div className="preview-heading">
+                  <span>LIVE PREVIEW</span>
+                  <span className="preview-status">● Active</span>
+                </div>
+
+                <h3>Your space. Your style.</h3>
+
+                <p>
+                  A workspace that feels comfortable and easy to read.
+                </p>
+
+                <div className="preview-footer">
+                  <span>Typography settings</span>
+
+                  <strong>
+                    {
+                      fontOptions.find(
+                        (font) => font.id === fontFamily
+                      )?.name
+                    }
+                  </strong>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          {/* Card styles */}
+          <details className="settings-accordion">
+            <summary className="settings-accordion-trigger">
+              <span className="accordion-title">Card styles</span>
+              <ChevronDown className="accordion-chevron" size={18} />
+            </summary>
+
+            <div className="settings-accordion-content card-style-content">
+              <p className="settings-description">
+                Choose how your dashboard cards look.
+              </p>
+
+              <div className="card-style-options">
+                {cardStyleOptions.map((style) => (
+                  <button
+                    key={style.id}
+                    type="button"
+                    className={`card-style-option ${
+                      cardStyle === style.id ? "active" : ""
+                    }`}
+                    onClick={() => onCardStyleChange(style.id)}
+                    aria-pressed={cardStyle === style.id}
+                  >
+                    <span
+                      className={`card-style-preview preview-${style.id}`}
+                    >
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+
+                    <span className="card-style-info">
+                      <strong>{style.name}</strong>
+                      <small>{style.description}</small>
+                    </span>
+
+                    {cardStyle === style.id && (
+                      <span className="card-style-check">✓</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </details>
+
+          {/* Create a label */}
           <details className="settings-accordion label-creation">
             <summary className="settings-accordion-trigger">
               <span className="accordion-title">Create a label</span>
@@ -230,14 +619,18 @@ function SettingsPanel({
                 </div>
 
                 <div className="color-picker-section">
-                  <label htmlFor="label-color">Choose a color</label>
+                  <label htmlFor="label-color">
+                    Choose a color
+                  </label>
 
                   <div className="color-picker-row">
                     <input
                       id="label-color"
                       type="color"
                       value={color}
-                      onChange={(event) => setColor(event.target.value)}
+                      onChange={(event) =>
+                        setColor(event.target.value)
+                      }
                     />
 
                     <span>{color.toUpperCase()}</span>
@@ -272,7 +665,10 @@ function SettingsPanel({
                   </p>
                 )}
 
-                <button type="submit" className="create-label-button">
+                <button
+                  type="submit"
+                  className="create-label-button"
+                >
                   <Plus size={17} />
                   Create Label
                 </button>
@@ -280,20 +676,28 @@ function SettingsPanel({
             </div>
           </details>
 
-          {/* Existing labels accordion */}
+          {/* Your labels */}
           <details className="settings-accordion existing-labels">
             <summary className="settings-accordion-trigger">
               <span className="accordion-title">Your labels</span>
 
               <div className="accordion-right">
-                <span className="accordion-count">{labels.length}</span>
-                <ChevronDown className="accordion-chevron" size={18} />
+                <span className="accordion-count">
+                  {labels.length}
+                </span>
+
+                <ChevronDown
+                  className="accordion-chevron"
+                  size={18}
+                />
               </div>
             </summary>
 
             <div className="settings-accordion-content">
               {labels.length === 0 ? (
-                <p className="no-labels">No labels created yet.</p>
+                <p className="no-labels">
+                  No labels created yet.
+                </p>
               ) : (
                 <div className="label-list">
                   {labels.map((label) => (
@@ -301,8 +705,11 @@ function SettingsPanel({
                       <div className="label-item-name">
                         <span
                           className="label-color-dot"
-                          style={{ backgroundColor: label.color }}
+                          style={{
+                            backgroundColor: label.color,
+                          }}
                         />
+
                         <span>{label.name}</span>
                       </div>
 
