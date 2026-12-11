@@ -3,7 +3,21 @@ import { useState } from 'react'
 import { Pencil, Trash2, Check, X } from 'lucide-react'
 import './Card.css'
 
-function Card({ card, labels, onUpdateCard, onDeleteCard }) {
+const cardStyleOptions = [
+  { id: '', name: 'Use dashboard default' },
+  { id: 'classic', name: 'Classic' },
+  { id: 'gradient', name: 'Gradient' },
+  { id: 'glass', name: 'Glass' },
+  { id: 'border', name: 'Accent Border' },
+]
+
+function Card({
+  card,
+  labels,
+  onUpdateCard,
+  onDeleteCard,
+  cardStyle = 'classic',
+}) {
   const [isEditing, setIsEditing] = useState(false)
 
   const [title, setTitle] = useState(card.title)
@@ -11,16 +25,26 @@ function Card({ card, labels, onUpdateCard, onDeleteCard }) {
   const [selectedLabel, setSelectedLabel] = useState(
     card.labelId || ''
   )
+  const [selectedCardStyle, setSelectedCardStyle] = useState(
+    card.cardStyle || ''
+  )
   const [error, setError] = useState('')
 
   const cardLabel = labels.find(
     (label) => label.id === card.labelId
   )
 
+  const activeCardStyle = card.cardStyle || cardStyle
+  const previewCardStyle = selectedCardStyle || cardStyle
+
+  const cardClassName = `dashboard-card card-style-${activeCardStyle}`
+  const editCardClassName = `dashboard-card card-style-${previewCardStyle}`
+
   function handleEdit() {
     setTitle(card.title)
     setValue(card.value)
     setSelectedLabel(card.labelId || '')
+    setSelectedCardStyle(card.cardStyle || '')
     setError('')
     setIsEditing(true)
   }
@@ -44,6 +68,7 @@ function Card({ card, labels, onUpdateCard, onDeleteCard }) {
       title: trimmedTitle,
       value: trimmedValue,
       labelId: validLabel ? selectedLabel : null,
+      cardStyle: selectedCardStyle || null,
     })
 
     setError('')
@@ -54,17 +79,19 @@ function Card({ card, labels, onUpdateCard, onDeleteCard }) {
     setTitle(card.title)
     setValue(card.value)
     setSelectedLabel(card.labelId || '')
+    setSelectedCardStyle(card.cardStyle || '')
     setError('')
     setIsEditing(false)
   }
 
   if (isEditing) {
     return (
-      <article className="dashboard-card">
+      <article className={editCardClassName}>
         <form className="card-edit-form" onSubmit={handleSave}>
           <div className="form-group">
-            <label htmlFor={`edit-title-${card.id}`}>Title</label>
-
+            <label htmlFor={`edit-title-${card.id}`}>
+              Title
+            </label>
             <input
               id={`edit-title-${card.id}`}
               type="text"
@@ -77,8 +104,9 @@ function Card({ card, labels, onUpdateCard, onDeleteCard }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor={`edit-value-${card.id}`}>Value</label>
-
+            <label htmlFor={`edit-value-${card.id}`}>
+              Value
+            </label>
             <input
               id={`edit-value-${card.id}`}
               type="text"
@@ -91,18 +119,39 @@ function Card({ card, labels, onUpdateCard, onDeleteCard }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor={`edit-label-${card.id}`}>Label</label>
-
+            <label htmlFor={`edit-label-${card.id}`}>
+              Label
+            </label>
             <select
               id={`edit-label-${card.id}`}
               value={selectedLabel}
-              onChange={(event) => setSelectedLabel(event.target.value)}
+              onChange={(event) =>
+                setSelectedLabel(event.target.value)
+              }
             >
               <option value="">No label</option>
-
               {labels.map((label) => (
                 <option key={label.id} value={label.id}>
                   {label.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor={`edit-card-style-${card.id}`}>
+              Card appearance
+            </label>
+            <select
+              id={`edit-card-style-${card.id}`}
+              value={selectedCardStyle}
+              onChange={(event) =>
+                setSelectedCardStyle(event.target.value)
+              }
+            >
+              {cardStyleOptions.map((style) => (
+                <option key={style.id || 'default'} value={style.id}>
+                  {style.name}
                 </option>
               ))}
             </select>
@@ -135,10 +184,9 @@ function Card({ card, labels, onUpdateCard, onDeleteCard }) {
   }
 
   return (
-    <article className="dashboard-card">
+    <article className={cardClassName}>
       <div className="card-content">
         <h2>{card.title}</h2>
-
         <p className="card-value">{card.value}</p>
 
         {cardLabel && (

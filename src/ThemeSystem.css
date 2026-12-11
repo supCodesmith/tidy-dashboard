@@ -1,5 +1,7 @@
 
-/* Global theme variables */
+/* =========================================
+   GLOBAL THEME VARIABLES
+========================================= */
 
 .app-shell {
   --page-bg: #F7F3EF;
@@ -21,12 +23,18 @@
   min-height: 100vh;
   background: var(--page-bg);
   color: var(--text);
+  font-family: var(--dashboard-font, "Inter", sans-serif);
+
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
 }
 
-/* Sunset Pop is the default theme */
+/* =========================================
+   COLOR THEMES
+========================================= */
+
+/* Sunset */
 
 .app-shell[data-theme="sunset"] {
   --accent: #E58B50;
@@ -34,7 +42,7 @@
   --accent-soft: rgba(229, 139, 80, 0.13);
 }
 
-/* Aurora theme */
+/* Aurora */
 
 .app-shell[data-theme="aurora"] {
   --page-bg: #F4F1FC;
@@ -51,7 +59,7 @@
   --accent-soft: rgba(136, 115, 222, 0.14);
 }
 
-/* Mint theme */
+/* Mint */
 
 .app-shell[data-theme="mint"] {
   --page-bg: #F0F5F0;
@@ -68,7 +76,7 @@
   --accent-soft: rgba(87, 155, 131, 0.14);
 }
 
-/* Midnight theme */
+/* Midnight */
 
 .app-shell[data-theme="midnight"] {
   --page-bg: #F0F1F7;
@@ -85,7 +93,9 @@
   --accent-soft: rgba(100, 125, 218, 0.14);
 }
 
-/* Dark mode works with every theme */
+/* =========================================
+   DARK MODE
+========================================= */
 
 .app-shell[data-mode="dark"] {
   --page-bg: #191A21;
@@ -102,9 +112,14 @@
   --shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
 }
 
-/* Main layout */
+/* =========================================
+   MAIN LAYOUT
+========================================= */
 
 .app-shell .app {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
   max-width: 1080px;
   min-width: 0;
@@ -112,7 +127,9 @@
   padding: 64px 40px 80px;
 }
 
-/* Header */
+/* =========================================
+   HEADER
+========================================= */
 
 .app-shell .dashboard-header {
   border-bottom-color: var(--border);
@@ -135,10 +152,11 @@
   color: #FFFFFF;
 }
 
-/* Form and cards */
+/* =========================================
+   FORM AND LABELS
+========================================= */
 
 .app-shell .dashboard-form,
-.app-shell .dashboard-card,
 .app-shell .label-item {
   background: var(--surface);
   border-color: var(--border);
@@ -175,29 +193,112 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Buttons */
+/* =========================================
+   CARD BASE STYLING
+========================================= */
 
-.app-shell .add-card-button,
-.app-shell .create-label-button {
-  background: var(--accent);
+.app-shell .dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+/* Classic */
+
+.app-shell .dashboard-card.card-style-classic {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Gradient */
+
+.app-shell .dashboard-card.card-style-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent), #8b78d1 45%)
+  );
+
+  border: 1px solid transparent;
+  color: #FFFFFF;
+
+  box-shadow: 0 10px 28px
+    color-mix(in srgb, var(--accent), transparent 75%);
+}
+
+.app-shell .dashboard-card.card-style-gradient h2,
+.app-shell .dashboard-card.card-style-gradient .card-value {
   color: #FFFFFF;
 }
 
-.app-shell .add-card-button:hover,
-.app-shell .create-label-button:hover {
-  background: var(--accent-hover);
+.app-shell .dashboard-card.card-style-gradient .card-actions {
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
-.app-shell .card-actions .save-button {
-  background: var(--accent) !important;
-  color: #FFFFFF !important;
+.app-shell .dashboard-card.card-style-gradient .card-actions button {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35) !important;
 }
 
-.app-shell .card-actions .save-button:hover {
-  background: var(--accent-hover) !important;
+.app-shell .dashboard-card.card-style-gradient .card-actions button:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
-/* Card content */
+.app-shell .dashboard-card.card-style-gradient .card-edit-form label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.app-shell .dashboard-card.card-style-gradient .card-edit-form input,
+.app-shell .dashboard-card.card-style-gradient .card-edit-form select {
+  background: rgba(255, 255, 255, 0.95);
+  color: #29231F;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.app-shell .dashboard-card.card-style-gradient .card-error {
+  color: #FFFFFF;
+}
+
+/* Glass */
+
+.app-shell .dashboard-card.card-style-glass {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  box-shadow: 0 12px 35px rgba(40, 35, 55, 0.08);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Glass in dark mode */
+
+.app-shell[data-mode="dark"] .dashboard-card.card-style-glass {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Accent Border */
+
+.app-shell .dashboard-card.card-style-border {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 5px 18px var(--accent-soft);
+}
+
+/* Keep gradient border consistent on hover */
+
+.app-shell .dashboard-card.card-style-gradient:hover {
+  border-color: transparent;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
 
 .app-shell .dashboard-card h2,
 .app-shell .card-edit-form .form-group label {
@@ -227,7 +328,33 @@
   color: var(--danger);
 }
 
-/* Empty state */
+/* =========================================
+   BUTTONS
+========================================= */
+
+.app-shell .add-card-button,
+.app-shell .create-label-button {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.app-shell .add-card-button:hover,
+.app-shell .create-label-button:hover {
+  background: var(--accent-hover);
+}
+
+.app-shell .card-actions .save-button {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+
+.app-shell .card-actions .save-button:hover {
+  background: var(--accent-hover) !important;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
 
 .app-shell .empty-state {
   background: var(--surface-soft);
@@ -247,7 +374,9 @@
   color: var(--muted);
 }
 
-/* Settings drawer */
+/* =========================================
+   SETTINGS DRAWER
+========================================= */
 
 .app-shell .settings-panel {
   background: var(--surface);
@@ -302,12 +431,9 @@
   color: var(--muted);
 }
 
-.app-shell .settings-close-button:focus-visible,
-.app-shell .settings-panel button:focus-visible {
-  outline: 2px solid var(--accent);
-}
-
-/* Accordion and color settings */
+/* =========================================
+   ACCORDION AND COLOR SETTINGS
+========================================= */
 
 .app-shell .color-picker-row {
   color: var(--text);
@@ -322,7 +448,9 @@
   box-shadow: 0 0 0 2px var(--text);
 }
 
-/* Theme selector */
+/* =========================================
+   THEME SELECTOR
+========================================= */
 
 .theme-options {
   display: grid;
@@ -421,18 +549,9 @@
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.07);
 }
 
-@media (max-width: 600px) {
-  .app-shell .app {
-    padding: 32px 18px 50px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-shell,
-  .theme-option {
-    transition: none;
-  }
-}
+/* =========================================
+   THEME SECTION DETAILS
+========================================= */
 
 .theme-section-title {
   margin-bottom: 11px;
@@ -449,18 +568,9 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 360px) {
-  .theme-options {
-    grid-template-columns: 1fr;
-  }
-
-  .appearance-mode {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-/* Ambient theme backgrounds */
+/* =========================================
+   AMBIENT BACKGROUNDS
+========================================= */
 
 .app-shell {
   position: relative;
@@ -536,13 +646,6 @@
   animation: ambientFloat 15s ease-in-out infinite alternate-reverse;
 }
 
-/* Keep dashboard content above the background graphics */
-
-.app-shell > .app {
-  position: relative;
-  z-index: 1;
-}
-
 /* Gentle motion */
 
 @keyframes ambientFloat {
@@ -555,43 +658,217 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .app-shell::before,
-  .app-shell::after {
-    animation: none;
-  }
-}
-
-/* Theme-specific surfaces */
+/* =========================================
+   THEME-SPECIFIC SURFACES
+========================================= */
 
 .app-shell[data-theme="sunset"][data-mode="light"] {
-  --surface: #fffaf5;
-  --surface-soft: #f8eee5;
-  --field-bg: #fffdfb;
-  --border: #ead9ca;
+  --surface: #FFFAF5;
+  --surface-soft: #F8EEE5;
+  --field-bg: #FFFDFB;
+  --border: #EAD9CA;
   --shadow: 0 8px 26px rgba(105, 67, 39, 0.07);
 }
 
 .app-shell[data-theme="aurora"][data-mode="light"] {
-  --surface: #fbf9ff;
-  --surface-soft: #f0ebfa;
-  --field-bg: #fdfcff;
-  --border: #e2d9f1;
+  --surface: #FBF9FF;
+  --surface-soft: #F0EBFA;
+  --field-bg: #FDFCFF;
+  --border: #E2D9F1;
   --shadow: 0 8px 26px rgba(76, 57, 120, 0.07);
 }
 
 .app-shell[data-theme="mint"][data-mode="light"] {
-  --surface: #f8fcf8;
-  --surface-soft: #eaf3eb;
-  --field-bg: #fcfefc;
-  --border: #d8e7da;
+  --surface: #F8FCF8;
+  --surface-soft: #EAF3EB;
+  --field-bg: #FCFEFC;
+  --border: #D8E7DA;
   --shadow: 0 8px 26px rgba(47, 91, 63, 0.07);
 }
 
 .app-shell[data-theme="midnight"][data-mode="light"] {
-  --surface: #f8f9ff;
-  --surface-soft: #e9edf8;
-  --field-bg: #fcfcff;
-  --border: #dce2f0;
+  --surface: #F8F9FF;
+  --surface-soft: #E9EDF8;
+  --field-bg: #FCFCFF;
+  --border: #DCE2F0;
   --shadow: 0 8px 26px rgba(47, 62, 105, 0.08);
+}
+
+/* =========================================
+   TYPOGRAPHY CUSTOMIZATION
+========================================= */
+
+.app-shell[data-font-family="inter"] {
+  --dashboard-font: "Inter", sans-serif;
+}
+
+.app-shell[data-font-family="poppins"] {
+  --dashboard-font: "Poppins", sans-serif;
+}
+
+.app-shell[data-font-family="nunito"] {
+  --dashboard-font: "Nunito", sans-serif;
+}
+
+.app-shell[data-font-family="roboto"] {
+  --dashboard-font: "Roboto", sans-serif;
+}
+
+.app-shell[data-font-family="system"] {
+  --dashboard-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-shell button,
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+  font-family: inherit;
+}
+
+/* =========================================
+   TEXT SIZE SETTINGS
+========================================= */
+
+.app-shell[data-font-size="small"] {
+  --dashboard-text-scale: 0.9;
+}
+
+.app-shell[data-font-size="medium"] {
+  --dashboard-text-scale: 1;
+}
+
+.app-shell[data-font-size="large"] {
+  --dashboard-text-scale: 1.1;
+}
+
+.app-shell .dashboard-header h1,
+.app-shell .settings-header h2,
+.app-shell .dashboard-card h2,
+.app-shell .card-value,
+.app-shell .dashboard-form label,
+.app-shell .dashboard-form input,
+.app-shell .dashboard-form select,
+.app-shell .settings-panel p,
+.app-shell .settings-panel label,
+.app-shell .settings-panel input,
+.app-shell .settings-panel select,
+.app-shell .settings-panel button,
+.app-shell .settings-panel summary,
+.app-shell .label-item-name {
+  font-size: calc(1em * var(--dashboard-text-scale, 1));
+}
+
+/* =========================================
+   RESPONSIVE AND ACCESSIBILITY
+========================================= */
+
+@media (max-width: 600px) {
+  .app-shell .app {
+    padding: 32px 18px 50px;
+  }
+}
+
+@media (max-width: 360px) {
+  .theme-options {
+    grid-template-columns: 1fr;
+  }
+
+  .appearance-mode {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell,
+  .theme-option,
+  .app-shell::before,
+  .app-shell::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Enhanced frosted glass card */
+
+.app-shell .dashboard-card.card-style-glass {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0.28)
+    );
+
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 8px 32px rgba(50, 40, 30, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2);
+
+  color: var(--text);
+}
+
+.app-shell .dashboard-card.card-style-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.45),
+    transparent 45%,
+    rgba(255, 255, 255, 0.12)
+  );
+
+  opacity: 0.8;
+}
+
+.app-shell .dashboard-card.card-style-glass .card-content,
+.app-shell .dashboard-card.card-style-glass .card-actions,
+.app-shell .dashboard-card.card-style-glass .card-edit-form {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell .dashboard-card.card-style-glass h2 {
+  color: var(--text);
+}
+
+.app-shell .dashboard-card.card-style-glass .card-value {
+  color: var(--muted);
+}
+
+/* Dark mode glass */
+
+.app-shell[data-mode="dark"] .dashboard-card.card-style-glass {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.04)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+
+  color: var(--text);
+}
+
+.app-shell[data-mode="dark"] .dashboard-card.card-style-glass::before {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.14),
+    transparent 50%
+  );
 }
