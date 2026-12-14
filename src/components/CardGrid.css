@@ -1,10 +1,192 @@
 
+.dashboard-content {
+  margin-top: 36px;
+}
+
+/* Toolbar */
+
+.card-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.card-toolbar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-toolbar-heading h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card-toolbar-heading p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Search and filter controls */
+
+.card-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.search-wrapper,
+.label-filter-wrapper {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color 0.2s ease;
+}
+
+.search-wrapper {
+  flex: 1;
+  gap: 10px;
+  padding: 0 13px;
+}
+
+.search-wrapper:focus-within,
+.label-filter-wrapper:focus-within {
+  border-color: var(--accent);
+}
+
+.search-wrapper input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.search-wrapper input::placeholder {
+  color: var(--muted);
+}
+
+.search-wrapper input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear-search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.clear-search-button:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.label-filter-wrapper {
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.label-filter-wrapper select {
+  max-width: 150px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Card grid */
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 32px;
 }
+
+/* No results */
+
+.no-search-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 35px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.no-results-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.no-search-results h3 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.no-search-results p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.no-search-results button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.no-search-results button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Responsive layout */
 
 @media (max-width: 850px) {
   .card-grid {
@@ -14,9 +196,32 @@
 }
 
 @media (max-width: 520px) {
+  .dashboard-content {
+    margin-top: 28px;
+  }
+
+  .card-toolbar {
+    gap: 15px;
+  }
+
+  .card-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-wrapper,
+  .label-filter-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .label-filter-wrapper select {
+    max-width: none;
+    flex: 1;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
     gap: 14px;
-    margin-top: 22px;
   }
 }
