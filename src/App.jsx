@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import "./App.css";
@@ -56,6 +57,31 @@ function App() {
 
   const [cardStyle, setCardStyle] = useState(savedData.cardStyle);
 
+  // Search and filter state
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedLabel, setSelectedLabel] = useState("all");
+
+  // Filter cards
+  const query = searchQuery.trim().toLowerCase();
+
+  const filteredCards = cards.filter((card) => {
+    const title = String(card.title ?? "").toLowerCase();
+    const value = String(card.value ?? "").toLowerCase();
+
+    const matchesSearch =
+      query === "" ||
+      title.includes(query) ||
+      value.includes(query);
+
+    const matchesLabel =
+      selectedLabel === "all" ||
+      (selectedLabel === "unlabeled" && !card.labelId) ||
+      card.labelId === selectedLabel;
+
+    return matchesSearch && matchesLabel;
+  });
+
+  // Save dashboard data
   useEffect(() => {
     const dashboardData = {
       cards,
@@ -74,6 +100,7 @@ function App() {
     }
   }, [cards, labels, theme, mode, fontFamily, fontSize, cardStyle]);
 
+  // Add card
   function handleAddCard(cardData) {
     const newCard = {
       id: crypto.randomUUID(),
@@ -83,6 +110,7 @@ function App() {
     setCards((previousCards) => [...previousCards, newCard]);
   }
 
+  // Update card
   function handleUpdateCard(cardId, updatedData) {
     setCards((previousCards) =>
       previousCards.map((card) =>
@@ -91,12 +119,14 @@ function App() {
     );
   }
 
+  // Delete card
   function handleDeleteCard(cardId) {
     setCards((previousCards) =>
       previousCards.filter((card) => card.id !== cardId),
     );
   }
 
+  // Add label
   function handleAddLabel(labelData) {
     const newLabel = {
       id: crypto.randomUUID(),
@@ -106,12 +136,14 @@ function App() {
     setLabels((previousLabels) => [...previousLabels, newLabel]);
   }
 
+  // Delete label
   function handleDeleteLabel(labelId) {
     setLabels((previousLabels) =>
       previousLabels.filter((label) => label.id !== labelId),
     );
   }
 
+  // Import backup data
   function handleImportData(importedData) {
     if (
       !importedData ||
@@ -147,6 +179,10 @@ function App() {
     ) {
       setCardStyle(importedData.cardStyle);
     }
+
+    // Reset filters after restoring data
+    setSearchQuery("");
+    setSelectedLabel("all");
   }
 
   return (
@@ -161,14 +197,26 @@ function App() {
       <div className="app">
         <Header onOpenSettings={() => setIsSettingsOpen(true)} />
 
-        <DashboardForm onAddCard={handleAddCard} labels={labels} />
+        <DashboardForm
+          onAddCard={handleAddCard}
+          labels={labels}
+        />
 
         <CardGrid
-          cards={cards}
+          cards={filteredCards}
+          totalCards={cards.length}
           labels={labels}
           onUpdateCard={handleUpdateCard}
           onDeleteCard={handleDeleteCard}
           cardStyle={cardStyle}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedLabel={selectedLabel}
+          onLabelChange={setSelectedLabel}
+          onClearFilters={() => {
+            setSearchQuery("");
+            setSelectedLabel("all");
+          }}
         />
       </div>
 
