@@ -3,18 +3,47 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.85fr auto;
   align-items: end;
-  gap: 18px;
-  padding: 28px;
+  gap: 20px;
+  padding: 30px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 20px;
   box-shadow: var(--shadow);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.dashboard-form:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow), 0 8px 28px rgba(0, 0, 0, 0.04);
+}
+
+.form-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.form-heading p {
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -27,43 +56,74 @@
 .form-group input,
 .form-group select {
   width: 100%;
-  height: 46px;
-  padding: 0 13px;
+  height: 48px;
+  padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 11px;
   background: var(--field-bg);
   color: var(--text);
+  font-size: 13px;
   outline: none;
-  transition: all 0.2s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: var(--accent);
 }
 
 .form-group input:focus,
 .form-group select:focus {
   background: var(--surface);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  transform: translateY(-1px);
 }
 
 .form-group input::placeholder {
   color: var(--muted);
+  opacity: 0.7;
 }
 
 .add-card-button {
-  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 48px;
   padding: 0 22px;
-  border: none;
-  border-radius: 9px;
+  border: 1px solid transparent;
+  border-radius: 11px;
   background: var(--accent);
   color: #ffffff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px var(--accent-soft);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.add-card-button span {
+  font-size: 20px;
+  line-height: 1;
 }
 
 .add-card-button:hover {
   background: var(--accent-hover);
-  transform: translateY(-1px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px var(--accent-soft);
+}
+
+.add-card-button:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .form-error {
@@ -84,16 +144,34 @@
   .dashboard-form {
     grid-template-columns: 1fr 1fr;
   }
+
+  .add-card-button {
+    width: 100%;
+  }
 }
 
 @media (max-width: 520px) {
   .dashboard-form {
     grid-template-columns: 1fr;
-    gap: 17px;
-    padding: 20px;
+    gap: 18px;
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .form-heading h2 {
+    font-size: 18px;
   }
 
   .add-card-button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-form,
+  .form-group input,
+  .form-group select,
+  .add-card-button {
+    transition: none;
   }
 }

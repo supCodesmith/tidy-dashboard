@@ -1,7 +1,17 @@
-import { Search, X, SlidersHorizontal } from "lucide-react";
+
+import {
+  Search,
+  X,
+  SlidersHorizontal,
+  Check,
+  Download,
+  Trash2,
+  CheckSquare,
+} from "lucide-react";
 
 import Card from "./Card";
 import EmptyState from "./EmptyState";
+import HoldButton from "./HoldButton/HoldButton";
 import "./CardGrid.css";
 
 function CardGrid({
@@ -16,8 +26,22 @@ function CardGrid({
   selectedLabel,
   onLabelChange,
   onClearFilters,
+  selectedCardIds,
+  onToggleCardSelection,
+  onSelectVisibleCards,
+  onClearSelection,
+  onDeleteSelectedCards,
+  onDownloadSelectedCards,
 }) {
-  const hasActiveFilters = searchQuery.trim() !== "" || selectedLabel !== "all";
+  const hasActiveFilters =
+    searchQuery.trim() !== "" || selectedLabel !== "all";
+
+  const visibleCardIds = cards.map((card) => card.id);
+  const selectedCount = selectedCardIds.length;
+
+  const allVisibleSelected =
+    visibleCardIds.length > 0 &&
+    visibleCardIds.every((id) => selectedCardIds.includes(id));
 
   return (
     <section className="dashboard-content">
@@ -80,6 +104,65 @@ function CardGrid({
         )}
       </div>
 
+      {selectedCount > 0 && (
+        <div className="selection-toolbar">
+          <div className="selection-info">
+            <span className="selection-count-icon">
+              <Check size={15} />
+            </span>
+
+            <div>
+              <strong>{selectedCount} selected</strong>
+              <span>Cards ready for action</span>
+            </div>
+          </div>
+
+          <div className="selection-actions">
+            <button
+              type="button"
+              className="selection-action-button"
+              onClick={() => onSelectVisibleCards(visibleCardIds)}
+            >
+              <CheckSquare size={16} />
+              {allVisibleSelected ? "Deselect visible" : "Select visible"}
+            </button>
+
+            <button
+              type="button"
+              className="selection-action-button"
+              onClick={onDownloadSelectedCards}
+            >
+              <Download size={16} />
+              Download
+            </button>
+
+            <HoldButton
+              className="bulk-hold-delete"
+              size="sm"
+              holdTime={1200}
+              backgroundColor="var(--surface)"
+              fillColor="var(--danger)"
+              textColor="var(--danger)"
+              fillTextColor="#ffffff"
+              icon={<Trash2 size={15} />}
+              onHold={onDeleteSelectedCards}
+            >
+              Hold to delete ({selectedCount})
+            </HoldButton>
+
+            <button
+              type="button"
+              className="selection-clear-button"
+              onClick={onClearSelection}
+              aria-label="Clear selection"
+              title="Clear selection"
+            >
+              <X size={17} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {totalCards === 0 ? (
         <EmptyState />
       ) : cards.length === 0 ? (
@@ -111,6 +194,8 @@ function CardGrid({
               onUpdateCard={onUpdateCard}
               onDeleteCard={onDeleteCard}
               cardStyle={cardStyle}
+              isSelected={selectedCardIds.includes(card.id)}
+              onToggleSelection={onToggleCardSelection}
             />
           ))}
         </section>

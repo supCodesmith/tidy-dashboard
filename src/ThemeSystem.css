@@ -698,24 +698,26 @@
    TYPOGRAPHY CUSTOMIZATION
 ========================================= */
 
-.app-shell[data-font-family="inter"] {
-  --dashboard-font: "Inter", sans-serif;
+/* Typography */
+
+.app-shell[data-font-family="geist"] {
+  --dashboard-font: "Geist", sans-serif;
 }
 
-.app-shell[data-font-family="poppins"] {
-  --dashboard-font: "Poppins", sans-serif;
+.app-shell[data-font-family="manrope"] {
+  --dashboard-font: "Manrope", sans-serif;
 }
 
-.app-shell[data-font-family="nunito"] {
-  --dashboard-font: "Nunito", sans-serif;
+.app-shell[data-font-family="space-grotesk"] {
+  --dashboard-font: "Space Grotesk", sans-serif;
 }
 
-.app-shell[data-font-family="roboto"] {
-  --dashboard-font: "Roboto", sans-serif;
+.app-shell[data-font-family="plus-jakarta"] {
+  --dashboard-font: "Plus Jakarta Sans", sans-serif;
 }
 
-.app-shell[data-font-family="system"] {
-  --dashboard-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.app-shell[data-font-family="dm-sans"] {
+  --dashboard-font: "DM Sans", sans-serif;
 }
 
 .app-shell button,

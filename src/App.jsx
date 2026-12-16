@@ -7,15 +7,24 @@ import Header from "./components/Header";
 import DashboardForm from "./components/DashboardForm";
 import CardGrid from "./components/CardGrid";
 import SettingsPanel from "./components/SettingsPanel";
+import Dither from "./components/Dither/Dither";
 
 const STORAGE_KEY = "tidy-dashboard-data";
+
+const validFonts = [
+  "geist",
+  "manrope",
+  "space-grotesk",
+  "plus-jakarta",
+  "dm-sans",
+];
 
 const defaultData = {
   cards: [],
   labels: [],
   theme: "sunset",
   mode: "light",
-  fontFamily: "inter",
+  fontFamily: "geist",
   fontSize: "medium",
   cardStyle: "classic",
 };
@@ -35,6 +44,9 @@ function loadSavedData() {
       ...parsedData,
       cards: Array.isArray(parsedData.cards) ? parsedData.cards : [],
       labels: Array.isArray(parsedData.labels) ? parsedData.labels : [],
+      fontFamily: validFonts.includes(parsedData.fontFamily)
+        ? parsedData.fontFamily
+        : "geist",
     };
   } catch (error) {
     console.error("Unable to load saved dashboard data:", error);
@@ -61,6 +73,9 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLabel, setSelectedLabel] = useState("all");
 
+  // Multi-selection state
+  const [selectedCardIds, setSelectedCardIds] = useState([]);
+
   // Filter cards
   const query = searchQuery.trim().toLowerCase();
 
@@ -69,9 +84,7 @@ function App() {
     const value = String(card.value ?? "").toLowerCase();
 
     const matchesSearch =
-      query === "" ||
-      title.includes(query) ||
-      value.includes(query);
+      query === "" || title.includes(query) || value.includes(query);
 
     const matchesLabel =
       selectedLabel === "all" ||
@@ -119,11 +132,93 @@ function App() {
     );
   }
 
-  // Delete card
+  // Delete one card
   function handleDeleteCard(cardId) {
     setCards((previousCards) =>
       previousCards.filter((card) => card.id !== cardId),
     );
+
+    setSelectedCardIds((previousIds) =>
+      previousIds.filter((id) => id !== cardId),
+    );
+  }
+
+  // Toggle one card's selection
+  function handleToggleCardSelection(cardId) {
+    setSelectedCardIds((previousIds) =>
+      previousIds.includes(cardId)
+        ? previousIds.filter((id) => id !== cardId)
+        : [...previousIds, cardId],
+    );
+  }
+
+  // Select all currently visible cards
+  function handleSelectVisibleCards(cardIds) {
+    setSelectedCardIds((previousIds) => {
+      const allVisibleSelected = cardIds.every((id) =>
+        previousIds.includes(id),
+      );
+
+      if (allVisibleSelected) {
+        return previousIds.filter((id) => !cardIds.includes(id));
+      }
+
+      return [...new Set([...previousIds, ...cardIds])];
+    });
+  }
+
+  // Clear every selection
+  function handleClearSelection() {
+    setSelectedCardIds([]);
+  }
+
+  // Delete selected cards
+  function handleDeleteSelectedCards() {
+    if (selectedCardIds.length === 0) return;
+
+    const idsToDelete = [...selectedCardIds];
+
+    setCards((previousCards) =>
+      previousCards.filter(
+        (card) => !idsToDelete.includes(card.id),
+      ),
+    );
+
+    setSelectedCardIds([]);
+  }
+
+
+  // Download selected cards as JSON
+  function handleDownloadSelectedCards() {
+    const selectedCards = cards.filter((card) =>
+      selectedCardIds.includes(card.id),
+    );
+
+    if (selectedCards.length === 0) return;
+
+    const exportData = {
+      exportedAt: new Date().toISOString(),
+      cards: selectedCards,
+    };
+
+    const file = new Blob(
+      [JSON.stringify(exportData, null, 2)],
+      { type: "application/json" },
+    );
+
+    const downloadUrl = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = downloadUrl;
+    link.download = `tidy-selected-cards-${new Date()
+      .toISOString()
+      .slice(0, 10)}.json`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(downloadUrl);
   }
 
   // Add label
@@ -155,6 +250,7 @@ function App() {
 
     setCards(importedData.cards);
     setLabels(importedData.labels);
+    setSelectedCardIds([]);
 
     if (typeof importedData.theme === "string") {
       setTheme(importedData.theme);
@@ -164,8 +260,10 @@ function App() {
       setMode(importedData.mode);
     }
 
-    if (typeof importedData.fontFamily === "string") {
+    if (validFonts.includes(importedData.fontFamily)) {
       setFontFamily(importedData.fontFamily);
+    } else {
+      setFontFamily("geist");
     }
 
     if (["small", "medium", "large"].includes(importedData.fontSize)) {
@@ -180,7 +278,6 @@ function App() {
       setCardStyle(importedData.cardStyle);
     }
 
-    // Reset filters after restoring data
     setSearchQuery("");
     setSelectedLabel("all");
   }
@@ -194,13 +291,22 @@ function App() {
       data-font-size={fontSize}
       data-card-style={cardStyle}
     >
-      <div className="app">
-        <Header onOpenSettings={() => setIsSettingsOpen(true)} />
-
-        <DashboardForm
-          onAddCard={handleAddCard}
-          labels={labels}
+      <div className="dither-background">
+        <Dither
+          waveColor={mode === "light" ? [0.08, 0.08, 0.08] : [0.95, 0.95, 0.95]}
+          backgroundColor={
+            mode === "light" ? [0.95, 0.95, 0.95] : [0.04, 0.04, 0.04]
+          }
+          mouseRadius={0.12}
+          mouseStrength={0.9}
+          enableMouseInteraction={true}
         />
+      </div>
+
+      <div className="app">
+        <Header onOpenSettings={() => setIsSettingsOpen(true)} theme={theme} />
+
+        <DashboardForm onAddCard={handleAddCard} labels={labels} />
 
         <CardGrid
           cards={filteredCards}
@@ -217,6 +323,12 @@ function App() {
             setSearchQuery("");
             setSelectedLabel("all");
           }}
+          selectedCardIds={selectedCardIds}
+          onToggleCardSelection={handleToggleCardSelection}
+          onSelectVisibleCards={handleSelectVisibleCards}
+          onClearSelection={handleClearSelection}
+          onDeleteSelectedCards={handleDeleteSelectedCards}
+          onDownloadSelectedCards={handleDownloadSelectedCards}
         />
       </div>
 

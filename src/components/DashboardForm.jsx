@@ -1,49 +1,53 @@
 
-import { useState } from 'react'
-import './DashboardForm.css'
+import { useState } from "react";
+import "./DashboardForm.css";
 
 function DashboardForm({ onAddCard, labels }) {
-  const [title, setTitle] = useState('')
-  const [value, setValue] = useState('')
-  const [selectedLabel, setSelectedLabel] = useState('')
-  const [error, setError] = useState('')
+  const [title, setTitle] = useState("");
+  const [value, setValue] = useState("");
+  const [selectedLabel, setSelectedLabel] = useState("");
+  const [error, setError] = useState("");
 
   function handleSubmit(event) {
-    event.preventDefault()
+    event.preventDefault();
 
-    const trimmedTitle = title.trim()
-    const trimmedValue = value.trim()
+    const trimmedTitle = title.trim();
+    const trimmedValue = value.trim();
 
     if (!trimmedTitle || !trimmedValue) {
-      setError('Please enter both a title and a value.')
-      return
+      setError("Please enter both a title and a value.");
+      return;
     }
 
     onAddCard({
       title: trimmedTitle,
       value: trimmedValue,
       labelId: selectedLabel || null,
-    })
+    });
 
-    setTitle('')
-    setValue('')
-    setSelectedLabel('')
-    setError('')
+    setTitle("");
+    setValue("");
+    setSelectedLabel("");
+    setError("");
   }
 
   function handleInputChange(setter, newValue) {
-    setter(newValue)
+    setter(newValue);
 
     if (error) {
-      setError('')
+      setError("");
     }
   }
 
   return (
     <form className="dashboard-form" onSubmit={handleSubmit}>
+      <div className="form-heading">
+        <h2>Create a card</h2>
+        <p>Add something worth keeping track of.</p>
+      </div>
+
       <div className="form-group">
         <label htmlFor="card-title">Title</label>
-
         <input
           id="card-title"
           type="text"
@@ -57,7 +61,6 @@ function DashboardForm({ onAddCard, labels }) {
 
       <div className="form-group">
         <label htmlFor="card-value">Value</label>
-
         <input
           id="card-value"
           type="text"
@@ -71,7 +74,6 @@ function DashboardForm({ onAddCard, labels }) {
 
       <div className="form-group">
         <label htmlFor="card-label">Label</label>
-
         <select
           id="card-label"
           value={selectedLabel}
@@ -88,6 +90,7 @@ function DashboardForm({ onAddCard, labels }) {
       </div>
 
       <button type="submit" className="add-card-button">
+        <span>+</span>
         Add Card
       </button>
 
@@ -97,7 +100,7 @@ function DashboardForm({ onAddCard, labels }) {
         </p>
       )}
     </form>
-  )
+  );
 }
 
-export default DashboardForm
+export default DashboardForm;
