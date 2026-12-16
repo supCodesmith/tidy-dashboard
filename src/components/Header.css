@@ -5,38 +5,77 @@
   justify-content: space-between;
   padding-bottom: 28px;
   margin-bottom: 42px;
-  border-bottom: 1px solid #e8e5df;
+  border-bottom: 1px solid var(--border, #e8e5df);
 }
 
-.dashboard-header h1 {
-  font-size: 30px;
-  font-weight: 650;
-  letter-spacing: -1.2px;
-  color: #242424;
+.header-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
+/* Elastic Mesh title */
+
+.brand-title-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 260px;
+  height: 88px;
+  transform: translateX(-48px);
+}
+
+
+.brand-title-wrap > div {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-dot {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  color: var(--accent, #e58b50);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.brand-tagline {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--muted, #877a70);
+}
+
+/* Settings button */
 .settings-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #e7e4de;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #66615b;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border, #e7e4de);
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #66615b);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .settings-button:hover {
-  background: #242424;
-  border-color: #242424;
-  color: #ffffff;
+  background: var(--accent, #242424);
+  border-color: var(--accent, #242424);
+  color: white;
+  transform: rotate(30deg);
 }
 
 .settings-button:focus-visible {
-  outline: 2px solid #dc8248;
+  outline: 2px solid var(--accent, #dc8248);
   outline-offset: 3px;
 }
 
@@ -46,8 +85,15 @@
     margin-bottom: 28px;
   }
 
-  .dashboard-header h1 {
-    font-size: 25px;
+  .brand-title-wrap {
+    width: 210px;
+    height: 72px;
+    transform: translateX(-48px);
+  }
+
+  .brand-dot {
+    font-size: 44px;
+    bottom: 5px;
   }
 
   .settings-button {

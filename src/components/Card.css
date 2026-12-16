@@ -1,49 +1,144 @@
 
 .dashboard-card {
+  --card-glow: var(--accent);
+
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+
   min-width: 0;
-  padding: 24px;
+  min-height: 220px;
+  padding: 25px;
+
+  overflow: hidden;
+
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 20px;
+
   box-shadow: var(--shadow);
-  animation: cardAppear 0.25s ease;
+
+  animation: cardAppear 0.45s ease both;
+
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
+/* Decorative glow */
+
+.card-decoration {
+  position: absolute;
+  z-index: -1;
+  top: -85px;
+  right: -75px;
+
+  width: 190px;
+  height: 190px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--card-glow) 20%, transparent),
+    transparent 70%
+  );
+
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.dashboard-card:hover .card-decoration {
+  transform: scale(1.35);
+}
+
+/* Card content */
+
 .card-content {
+  position: relative;
+  z-index: 1;
+
   flex: 1;
   min-width: 0;
-  min-height: 105px;
+  min-height: 110px;
+}
+
+.card-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.card-indicator {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--accent);
+
+  box-shadow: 0 0 12px var(--accent-soft);
 }
 
 .dashboard-card h2 {
-  margin-bottom: 14px;
-  font-size: 15px;
+  min-width: 0;
+  margin: 0;
+
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.1px;
+
   color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .card-value {
-  font-size: 28px;
-  font-weight: 650;
-  letter-spacing: -0.8px;
+  font-size: clamp(23px, 2.4vw, 30px);
+  font-weight: 750;
+  letter-spacing: -1.1px;
+  line-height: 1.2;
+
   color: var(--text);
   overflow-wrap: anywhere;
 }
 
+/* Label */
+
+.card-label-badge {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin-top: 20px;
+  padding: 6px 11px;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Actions */
+
 .card-actions {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 9px;
+
+  margin-top: 24px;
   padding-top: 16px;
+
   border-top: 1px solid var(--border);
 }
 
@@ -52,39 +147,191 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
+
   min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  padding: 0 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
   background: transparent;
+
   font-size: 12px;
   font-weight: 600;
+
   cursor: pointer;
-  transition: all 0.2s ease;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card-actions button:hover {
+  transform: translateY(-2px);
 }
 
 .edit-button {
   color: var(--text);
-  border-color: var(--border) !important;
 }
 
 .edit-button:hover {
   background: var(--surface-soft);
+  border-color: var(--accent);
 }
 
 .delete-button {
   color: var(--danger);
-  border-color: var(--border) !important;
 }
 
 .delete-button:hover {
   background: var(--accent-soft);
+  border-color: var(--danger);
 }
+
+/* Classic */
+
+.dashboard-card.card-style-classic {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Gradient */
+
+.dashboard-card.card-style-gradient {
+  --card-glow: #FFFFFF;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, #FFFFFF 20%, transparent),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      var(--accent),
+      color-mix(in srgb, var(--accent) 65%, #24252E)
+    );
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    0 12px 32px color-mix(in srgb, var(--accent) 24%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+  color: #FFFFFF;
+}
+
+.dashboard-card.card-style-gradient .card-decoration {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.2),
+    transparent 70%
+  );
+}
+
+.dashboard-card.card-style-gradient h2 {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.dashboard-card.card-style-gradient .card-value {
+  color: #FFFFFF;
+}
+
+.dashboard-card.card-style-gradient .card-indicator {
+  background: #FFFFFF;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+.dashboard-card.card-style-gradient .card-actions {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.dashboard-card.card-style-gradient .card-actions button {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-card.card-style-gradient .card-actions button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dashboard-card.card-style-gradient .card-label-badge {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Glass */
+
+.dashboard-card.card-style-glass {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.52),
+      rgba(255, 255, 255, 0.12)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+  box-shadow:
+    0 12px 35px rgba(30, 25, 45, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.app-shell[data-mode="dark"] .dashboard-card.card-style-glass {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.13),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  border-color: rgba(255, 255, 255, 0.17);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.13);
+}
+
+/* Accent border */
+
+.dashboard-card.card-style-border {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+
+  box-shadow:
+    0 8px 28px var(--accent-soft),
+    inset 3px 0 0 var(--accent);
+}
+
+/* Edit form */
 
 .card-edit-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.card-edit-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 5px;
+
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-edit-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .card-edit-form .form-group {
@@ -104,11 +351,15 @@
   width: 100%;
   height: 42px;
   padding: 0 11px;
+
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 9px;
+
   background: var(--field-bg);
   color: var(--text);
+
   outline: none;
+  font-size: 13px;
 }
 
 .card-edit-form .form-group input:focus,
@@ -122,9 +373,12 @@
   font-size: 12px;
 }
 
+/* Save and cancel */
+
 .save-button {
   background: var(--accent) !important;
-  color: #ffffff !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
 }
 
 .save-button:hover {
@@ -132,139 +386,276 @@
 }
 
 .cancel-button {
-  border-color: var(--border) !important;
   color: var(--text);
 }
 
 .cancel-button:hover {
-  background: var(--surface-soft) !important;
+  background: var(--surface-soft);
 }
 
-.card-label-badge {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 17px;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-@media (hover: hover) {
-  .dashboard-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
-  }
-}
+/* Focus */
 
 .dashboard-card button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
+/* Hover */
+
+@media (hover: hover) {
+  .dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow:
+      var(--shadow),
+      0 14px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .dashboard-card.card-style-gradient:hover {
+    border-color: transparent;
+  }
+}
+
+/* Animation */
+
 @keyframes cardAppear {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px) scale(0.98);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Responsive */
+
+@media (max-width: 520px) {
   .dashboard-card {
-    animation: none;
-    transition: none;
+    min-height: 200px;
+    padding: 21px;
+    border-radius: 17px;
   }
 
-  .dashboard-card:hover {
+  .card-value {
+    font-size: 25px;
+  }
+
+  .card-actions {
+    gap: 8px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-card,
+  .dashboard-card *,
+  .card-decoration {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dashboard-card:hover,
+  .card-actions button:hover {
     transform: none;
   }
 }
 
-/* Global card style customization */
+/* Card selection control */
 
-/* Classic */
-.dashboard-card.card-style-classic {
+.card-select-button {
+  position: absolute;
+  z-index: 3;
+  top: 17px;
+  right: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 27px;
+  height: 27px;
+  padding: 0;
+
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+
   background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  color: #FFFFFF;
+
+  cursor: pointer;
+
+  opacity: 0.65;
+
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-/* Gradient */
-.dashboard-card.card-style-gradient {
-  background: linear-gradient(
-    135deg,
-    var(--accent),
-    color-mix(in srgb, var(--accent), #8b78d1 45%)
-  );
-  border: 1px solid transparent;
-  color: #ffffff;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent), transparent 75%);
+.dashboard-card:hover .card-select-button,
+.card-select-button:focus-visible,
+.card-select-button.is-checked {
+  opacity: 1;
 }
 
-.dashboard-card.card-style-gradient h2,
-.dashboard-card.card-style-gradient .card-value {
-  color: #ffffff;
+.card-select-button:hover {
+  border-color: var(--accent);
+  transform: scale(1.06);
 }
 
-.dashboard-card.card-style-gradient .card-actions {
-  border-color: rgba(255, 255, 255, 0.3);
+.card-select-button.is-checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 3px 10px var(--accent-soft);
 }
 
-.dashboard-card.card-style-gradient .card-actions button {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35) !important;
+.card-select-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.dashboard-card.card-style-gradient .card-actions button:hover {
+/* Selected card appearance */
+
+.dashboard-card.card-selected {
+  border-color: var(--accent) !important;
+
+  box-shadow:
+    0 0 0 2px var(--accent-soft),
+    var(--shadow);
+
+  transform: translateY(-2px);
+}
+
+.dashboard-card.card-selected .card-select-button {
+  opacity: 1;
+}
+
+/* Gradient card selection */
+
+.dashboard-card.card-style-gradient .card-select-button {
   background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
 }
 
-/* Glass */
-.dashboard-card.card-style-glass {
-  background: rgba(255, 255, 255, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 12px 35px rgba(40, 35, 55, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.dashboard-card.card-style-gradient .card-select-button.is-checked {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--accent);
 }
 
-/* Glass in dark mode */
-.app-shell[data-mode="dark"] .dashboard-card.card-style-glass {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
-}
+/* Glass card selection */
 
-/* Accent Border */
-.dashboard-card.card-style-border {
+.dashboard-card.card-style-glass .card-select-button {
   background: var(--surface);
-  border: 2px solid var(--accent);
-  box-shadow: 0 5px 18px var(--accent-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-/* Keep gradient card editing controls readable */
-.dashboard-card.card-style-gradient .card-edit-form label {
-  color: rgba(255, 255, 255, 0.9);
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .card-select-button,
+  .selection-toolbar {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.dashboard-card.card-style-gradient .card-edit-form input,
-.dashboard-card.card-style-gradient .card-edit-form select {
-  background: rgba(255, 255, 255, 0.95);
-  color: #29231f;
-  border-color: rgba(255, 255, 255, 0.5);
+/* Interactive card actions */
+
+.card-actions .edit-button,
+.card-actions .save-button,
+.card-actions .cancel-button {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease;
 }
 
-.dashboard-card.card-style-gradient .card-error {
-  color: #ffffff;
+.card-actions .edit-button:hover,
+.card-actions .save-button:hover,
+.card-actions .cancel-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.09);
 }
 
-/* Preserve gradient border on hover */
-.dashboard-card.card-style-gradient:hover {
-  border-color: transparent;
+.card-actions .edit-button:active,
+.card-actions .save-button:active,
+.card-actions .cancel-button:active {
+  transform: scale(0.96);
+}
+
+.card-actions .edit-button svg {
+  transition: transform 220ms ease;
+}
+
+.card-actions .edit-button:hover svg {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+/* Hold-to-delete inside cards */
+
+.card-actions .card-hold-delete {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border-radius: 11px;
+  font-size: 12px;
+}
+
+.card-actions .card-hold-delete:hover {
+  border-color: var(--danger);
+}
+
+/* Selection control */
+
+.card-select-button {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.card-select-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px var(--accent-soft);
+}
+
+.card-select-button:active {
+  transform: scale(0.9);
+}
+
+.card-select-button svg {
+  animation: selectionCheckIn 220ms ease both;
+}
+
+@keyframes selectionCheckIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-actions .edit-button,
+  .card-actions .save-button,
+  .card-actions .cancel-button,
+  .card-select-button,
+  .card-select-button svg {
+    animation: none;
+    transition: none;
+  }
 }

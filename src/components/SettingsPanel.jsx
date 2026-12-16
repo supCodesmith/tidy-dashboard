@@ -53,11 +53,11 @@ const themeOptions = [
 ];
 
 const fontOptions = [
-  { id: "inter", name: "Inter" },
-  { id: "poppins", name: "Poppins" },
-  { id: "nunito", name: "Nunito" },
-  { id: "roboto", name: "Roboto" },
-  { id: "system", name: "System Default" },
+  { id: "geist", name: "Geist" },
+  { id: "manrope", name: "Manrope" },
+  { id: "space-grotesk", name: "Space Grotesk" },
+  { id: "plus-jakarta", name: "Plus Jakarta Sans" },
+  { id: "dm-sans", name: "DM Sans" },
 ];
 
 const fontSizeOptions = [
